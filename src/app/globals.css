@@ -94,24 +94,21 @@ html {
   .map-route-flow { animation: none; }
 }
 
-/* Admin panel: same visual language as the public site (black, orange, outline-free heavy type, pill controls, mono labels). */
-.admin-theme { font-family: var(--font-sans); }
-.admin-theme h1, .admin-theme h2 {
-  font-family: var(--font-display);
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: -0.02em;
-  color: #101010;
+/* Admin panel: Geist, sentence case, soft rounded cards, black pill controls. */
+.admin-theme {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-sans);
 }
-.admin-theme h1 { font-size: 1.875rem; line-height: 1; }
-.admin-theme h3 { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: -0.01em; }
-.admin-theme button:not([role="switch"]):not([aria-pressed]):not([class*="rounded-full"]) { border-radius: 9999px; }
+.admin-theme h1, .admin-theme h2, .admin-theme h3 { font-weight: 600; letter-spacing: -0.02em; }
+.admin-theme h1 { font-size: 1.875rem; line-height: 1.1; }
+.admin-theme button:not([role="switch"]):not([aria-pressed]):not([class*="rounded"]) { border-radius: 9999px; }
 .admin-theme button[type="submit"], .admin-theme button.bg-navy {
-  background: #101010; color: #fff; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; border-radius: 9999px;
+  background: #101010; color: #fff; font-size: 0.875rem; font-weight: 500; border-radius: 9999px;
 }
 .admin-theme button[type="submit"]:hover, .admin-theme button.bg-navy:hover { background: var(--color-orange); color: #101010; }
-.admin-theme label, .admin-theme th { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.admin-theme label, .admin-theme th { font-size: 0.8125rem; font-weight: 500; }
 .admin-theme input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), .admin-theme select, .admin-theme textarea { border-radius: 0.75rem; }
-.admin-theme header { background: #fff; }
 .admin-theme .text-navy { color: #101010; }
-.admin-theme .border-navy\/10, .admin-theme .border-navy\/20 { border-color: rgba(16, 16, 16, 0.12); }
+.admin-theme .border-navy\/10, .admin-theme .border-navy\/20 { border-color: rgba(16, 16, 16, 0.08); }
