@@ -19,7 +19,21 @@ function supabaseImagePatterns(): NonNullable<NextConfig["images"]>["remotePatte
   }
 }
 
+const securityHeaders = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+];
+const longCache = [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }];
+
 const nextConfig: NextConfig = {
+  async headers() {
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      { source: "/images/:path*", headers: longCache },
+      { source: "/logos/:path*", headers: longCache },
+    ];
+  },
   images: {
     remotePatterns: supabaseImagePatterns(),
   },

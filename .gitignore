@@ -44,3 +44,9 @@ next-env.d.ts
 # playwright
 /test-results/
 /playwright-report/
+
+# local tooling and scratch files
+.claude/
+.superpowers/
+_tmp_*
+*.zip

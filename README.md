@@ -6,6 +6,7 @@ Public website and admin CMS for Krishna Trailor Company. Next.js 15 (App Router
 - Admin guide for staff: [`docs/ADMIN_GUIDE.md`](docs/ADMIN_GUIDE.md)
 - Content status: [`docs/WEBSITE_CONTENT.md`](docs/WEBSITE_CONTENT.md)
 - Open items: [`docs/TODO.md`](docs/TODO.md)
+- Image prompts: [`docs/IMAGE_PROMPTS.md`](docs/IMAGE_PROMPTS.md)
 
 ## Prerequisites
 
@@ -72,15 +73,17 @@ scripts/with-lock.sh pnpm e2e
 - Local: `pnpm exec supabase db reset` rebuilds from migrations and seed. Do not run it while other processes use the stack.
 - Hosted: `pnpm exec supabase link --project-ref <ref>`, then `pnpm exec supabase db push`. Push migrations only. Load `supabase/seed.sql` separately if you want the starting content.
 
-## Deploy
+## Deploy (Hostinger)
 
-Vercel (or any Node host that supports Next.js 15):
+The app runs as a Hostinger Node.js web app (hPanel). It is a Next.js server, so plain file hosting does not work. The database, auth and uploaded media stay on Supabase.
 
-1. Connect the repository and set the Production environment variables: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (mark sensitive), `NEXT_PUBLIC_SITE_URL` (the live origin, no trailing slash), and `ENQUIRY_IP_PEPPER` (a long random string).
-2. Push migrations to the hosted Supabase project (see Database).
-3. In Supabase Auth, set the site URL and redirect URLs to the live domain.
-4. Create the first admin by running `pnpm create-admin` with the hosted project's values in `.env.local`. Do not commit that file.
-5. Check `/sitemap.xml` and `/robots.txt` on the live domain. `/admin` and `/api` are disallowed for crawlers.
+1. Create the hosted Supabase project, push the migrations (see Database) and disable public sign-ups.
+2. In hPanel, add a Node.js web app. Connect the Git repository, or upload a ZIP made with `git archive --format=zip -o ktc.zip HEAD` (committed files only).
+3. Choose framework Next.js, Node 22 or 24, package manager pnpm, build command `pnpm build`.
+4. Set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_SITE_URL` (the live origin, no trailing slash) and `ENQUIRY_IP_PEPPER` (at least 16 characters) before the first build.
+5. In Supabase Auth, set the site URL and redirect URLs to the live domain.
+6. Create the first admin by running `pnpm create-admin` with the hosted project's values in `.env.local`. Do not commit that file.
+7. Check the site images, `/sitemap.xml`, `/robots.txt` and an admin upload on the live domain.
 
 ## Project layout
 
@@ -93,5 +96,3 @@ e2e/              Playwright specs
 tests/support/    integration-test helpers
 scripts/          create-admin, secret-leak check, lock helper
 ```
-
-Implementation plans live in `docs/superpowers/plans/`.

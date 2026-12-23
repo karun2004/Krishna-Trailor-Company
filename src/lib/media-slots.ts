@@ -2,7 +2,7 @@
  * Registry of every named image container on the public site.
  * Admin (Page images) writes a `page_content` row per slot (page_key + block_key, media_id).
  * The public site reads that row and, when it is empty, falls back to `/images/<file>` in /public/images
- * (only if the file exists). See IMAGE_PROMPTS.md for the prompt behind each file.
+ * (only if the file exists). See docs/IMAGE_PROMPTS.md for the prompt behind each file.
  * Client- and server-safe: no node imports here.
  */
 export type MediaSlot = {
