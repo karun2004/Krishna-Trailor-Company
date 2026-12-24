@@ -1,2 +1,9 @@
 allowBuilds:
   esbuild: true
+
+# Security floors for transitive dependencies. Remove each one once the parent
+# package requires a patched version itself.
+overrides:
+  'cross-spawn@>=7.0.0 <7.1.1': '^7.1.1' # GHSA-w3gc-668g-rf8f
+  'minimatch@>=11.0.0 <11.0.10': '^11.0.10' # GHSA-3924-r96c-gp9w
+  'next>postcss': '^8.5.23' # GHSA-fxqj-rqcc-2cmp (next pins 8.4.31)
